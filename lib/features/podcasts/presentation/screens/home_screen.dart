@@ -6,6 +6,7 @@ import '../../../player/presentation/providers/player_provider.dart';
 import '../providers/podcasts_provider.dart';
 import 'podcast_detail_screen.dart';
 import '../../../player/presentation/widgets/mini_player.dart';
+import '../../../downloads/presentation/screens/downloads_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -18,15 +19,24 @@ class HomeScreen extends ConsumerWidget {
       bottomNavigationBar: const MiniPlayer(),
       appBar: AppBar(
         title: const Text('PodWave 🎧'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.download_done_rounded),
+            tooltip: 'Downloads',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const DownloadsScreen()),
+            ),
+          ),
+        ],
       ),
       body: podcastsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, _) => Center(child: Text('Error: $err')),
         data: (podcasts) {
-          final recentEpisodes = podcasts
-              .expand((p) => p.episodes.take(3))
-              .toList()
-            ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
+          final recentEpisodes =
+              podcasts.expand((p) => p.episodes.take(3)).toList()
+                ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
 
           return RefreshIndicator(
             onRefresh: () => ref.refresh(podcastsProvider.future),
