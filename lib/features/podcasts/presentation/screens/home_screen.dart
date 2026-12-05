@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../player/presentation/providers/player_provider.dart';
 import '../providers/podcasts_provider.dart';
 import 'podcast_detail_screen.dart';
+import '../../../player/presentation/widgets/mini_player.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -14,6 +15,7 @@ class HomeScreen extends ConsumerWidget {
     final podcastsAsync = ref.watch(podcastsProvider);
 
     return Scaffold(
+      bottomNavigationBar: const MiniPlayer(),
       appBar: AppBar(
         title: const Text('PodWave 🎧'),
       ),
