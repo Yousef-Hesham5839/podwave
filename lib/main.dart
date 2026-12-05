@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/audio/audio_handler.dart';
 import 'core/theme/app_theme.dart';
 import 'features/player/presentation/providers/player_provider.dart';
+import 'features/podcasts/presentation/screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,9 +20,7 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
-      overrides: [
-        audioHandlerProvider.overrideWithValue(audioHandler),
-      ],
+      overrides: [audioHandlerProvider.overrideWithValue(audioHandler)],
       child: const PodWaveApp(),
     ),
   );
@@ -36,11 +35,7 @@ class PodWaveApp extends StatelessWidget {
       title: 'PodWave',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home: const Scaffold(
-        body: Center(
-          child: Text('PodWave 🎧'),
-        ),
-      ),
+      home: const HomeScreen(),
     );
   }
 }
